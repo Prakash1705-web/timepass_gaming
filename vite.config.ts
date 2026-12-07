@@ -1,17 +1,27 @@
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-
 import { VitePWA } from "vite-plugin-pwa";
+
 export default defineConfig({
-//   plugins: [react(), ],
-  server: { proxy: { "/api": "http://localhost:8000" } },
+  // GitHub repository deployment path
+  base: "/timepass_gaming/",
+
+  // Local development server
+  server: {
+    proxy: {
+      "/api": "http://localhost:8000",
+    },
+  },
 
   plugins: [
     react(),
     tailwindcss(),
+
     VitePWA({
-      registerType: "autoUpdate",injectRegister: "script",
+      registerType: "autoUpdate",
+      injectRegister: "script",
 
       includeAssets: [
         "favicon.ico",
@@ -19,33 +29,34 @@ export default defineConfig({
       ],
 
       manifest: {
-        name: "TPG",
-        short_name: "PRO GAMER",
-        description: "Gaming Creator Management Portal",
+        name: "TimePass Gaming",
+        short_name: "TimePass",
+        description: "BUSSID Gaming, Mods and Gameplay",
 
-        theme_color: "#111214",
-        background_color: "#111214",
+        theme_color: "#111111",
+        background_color: "#111111",
 
         display: "standalone",
         orientation: "any",
-        start_url: "/",
 
-        
-         icons: [
+        // Use the repository base path
+        start_url: "/timepass_gaming/",
+        scope: "/timepass_gaming/",
+
+        icons: [
           {
-            src: "/icons/Logo.png",
+            src: "/timepass_gaming/icons/Logo.png",
             sizes: "192x192",
             type: "image/png",
           },
           {
-            src: "/icons/Logo.png",
+            src: "/timepass_gaming/icons/Logo.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any maskable",
           },
-
           {
-            src: "/icons/pwa-512x512.png",
+            src: "/timepass_gaming/icons/pwa-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any maskable",
@@ -55,5 +66,3 @@ export default defineConfig({
     }),
   ],
 });
-
-

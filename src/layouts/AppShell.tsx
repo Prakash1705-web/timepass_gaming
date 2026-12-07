@@ -115,15 +115,7 @@ function Side({
 </div>
   );
 }
-export default function AppShell({
-  narrow,
-  onNav,
-  onClose,
-}: {
-  narrow: boolean;
-  onNav: () => void;
-  onClose: () => void;
-}) {
+export default function AppShell() {
   const { role, tenant, tenants, switchTenant , logout } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
