@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", Inter, sans-serif;
+  --color-ink: #f8fafc;
+  --color-mute: #94a3b8;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+}
+:root {
+  --tenant-primary: #8b5cf6;
+  --tenant-secondary: #06b6d4;
+  --tenant-background: #090b14;
+  --tenant-sidebar: #0d1020;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #f8fafc;
+  background: var(--tenant-background);
+  transition: background 0.4s;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, F255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.glass:hover {
+  border-color: color-mix(in srgb, var(--tenant-primary) 55%, transparent);
+  box-shadow: 0 8px 32px
+    color-mix(in srgb, var(--tenant-primary) 22%, transparent);
+}
+.grad-text {
+  background: linear-gradient(
+    90deg,
+    var(--tenant-primary),
+    var(--tenant-secondary)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-bg {
+  background: linear-gradient(
+    135deg,
+    var(--tenant-primary),
+    var(--tenant-secondary)
+  );
+}
+.btn-neon {
+  background: linear-gradient(
+    135deg,
+    var(--tenant-primary),
+    var(--tenant-secondary)
+  );
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.btn-neon:hover:not(:disabled) {
+  box-shadow: 0 0 24px
+    color-mix(in srgb, var(--tenant-primary) 70%, transparent);
+  transform: translateY(-1px);
+}
+.btn-neon:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.btn-neon:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--tenant-secondary);
+  outline-offset: 2px;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, -30px);
+  }
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 18s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rotate-border {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animated-login-border {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 2px;
+}
+
+.animated-login-border::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  z-index: -1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    #f97316 280deg,
+    #ef4444 310deg,
+    #a855f7 340deg,
+    transparent 360deg
+  );
+  animation: rotate-border 5s linear infinite;
+}
+
+.animated-login-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.5rem - 2px);
+  background: rgba(20, 20, 25, 0.97);
+} 
